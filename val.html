@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Love, My Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            color: #5a3d5c;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e84393;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #6d5d6b;
+            margin-bottom: 20px;
+        }
+        
+        .heart {
+            color: #e84393;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .countdown-container {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(232, 67, 147, 0.3);
+        }
+        
+        .countdown-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 100px;
+        }
+        
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        
+        .days-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .day-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .day-card.locked {
+            opacity: 0.7;
+            filter: grayscale(30%);
+            cursor: not-allowed;
+        }
+        
+        .day-header {
+            background: linear-gradient(to right, #a18cd1, #fbc2eb);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .day-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .day-date {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .day-content {
+            padding: 20px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .locked-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .locked-icon {
+            font-size: 3rem;
+            color: #e84393;
+            margin-bottom: 15px;
+        }
+        
+        .locked-message {
+            font-size: 1.2rem;
+            color: #6d5d6b;
+        }
+        
+        .unlocked-content {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #e84393;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .day-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #5a3d5c;
+        }
+        
+        .unlock-time {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #6d5d6b;
+            font-size: 0.9rem;
+        }
+        
+        .secret-message {
+            margin-top: 10px;
+            font-style: italic;
+            opacity: 0.7;
+        }
+        
+        /* Photo Page Styles */
+        .photo-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .photo-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .photo-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .photo-header {
+            background: linear-gradient(to right, #e84393, #fd79a8);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .photo-day-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .photo-day-date {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .photo-content {
+            padding: 30px;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        
+        .photo-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #e84393;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 0 20px;
+        }
+        
+        .photo-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5a3d5c;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .back-button {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #e84393, #fd79a8);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(232, 67, 147, 0.4);
+        }
+        
+        /* Valentine Proposal Page */
+        .proposal-container {
+            max-width: 800px;
+            margin: 50px auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .proposal-header {
+            background: linear-gradient(to right, #e84393, #fd79a8);
+            color: white;
+            padding: 40px 20px;
+        }
+        
+        .proposal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .proposal-question {
+            font-size: 2rem;
+            margin: 30px 0;
+            color: #e84393;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .yes-button {
+            padding: 20px 60px;
+            background: linear-gradient(to right, #00b894, #00cec9);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 10;
+        }
+        
+        .yes-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0, 184, 148, 0.5);
+        }
+        
+        .no-button {
+            padding: 20px 60px;
+            background: linear-gradient(to right, #fd79a8, #e84393);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.2s;
+            z-index: 5;
+        }
+        
+        .no-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .proposal-message {
+            font-size: 1.5rem;
+            color: #5a3d5c;
+            padding: 30px;
+            line-height: 1.8;
+        }
+        
+        /* Confetti and Hearts */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background-color: #e84393;
+            top: -10px;
+            z-index: 2000;
+        }
+        
+        .heart-particle {
+            position: fixed;
+            font-size: 24px;
+            color: #e84393;
+            z-index: 2000;
+            pointer-events: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+            
+            .days-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-container {
+                margin: 20px auto;
+            }
+            
+            .photo-day-title {
+                font-size: 2rem;
+            }
+            
+            .photo-message {
+                font-size: 1.7rem;
+            }
+            
+            .proposal-title {
+                font-size: 2.5rem;
+            }
+            
+            .proposal-question {
+                font-size: 1.5rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .no-button {
+                position: relative;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Page -->
+    <div class="container main-page">
+        <header>
+            <h1>To My Dearest <span class="heart">❤️</span></h1>
+            <p class="subtitle">A special Valentine's journey, just for you</p>
+            <p class="subtitle">Each day brings a new surprise, my love</p>
+        </header>
+        
+        <div class="countdown-container">
+            <div class="countdown-title">Countdown to Valentine's Day</div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">0</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">0</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">0</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">0</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="days-container" id="daysContainer">
+            <!-- Day cards will be generated by JavaScript -->
+        </div>
+        
+        <footer>
+            <p>Made with <span class="heart">❤️</span> for the most amazing person in my life</p>
+            <p class="secret-message">P.S. Every day with you is a gift I treasure</p>
+        </footer>
+    </div>
+    
+    <!-- Photo Pages (Hidden by default) -->
+    <div class="photo-page" id="day1Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Rose Day</div>
+                <div class="photo-day-date">Day 1 - February 7</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 1 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1G5Axl6rBgqmWhnCQqVVPlrguno2W88Hs&sz=w1000" alt="Rose Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"Every rose reminds me of your beauty, but none compare to you."</div>
+                <div class="photo-description">This rose symbolizes my love for you - beautiful, delicate, and everlasting. Just like this flower, my love for you grows stronger each day.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day2Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Propose Day</div>
+                <div class="photo-day-date">Day 2 - February 8</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 2 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1r3I06Z107mzLInzxBtF81m3-4oFDoQ_o&sz=w1000" alt="Propose Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"If I could propose to you every day, I would. You're my forever choice."</div>
+                <div class="photo-description">Every moment with you feels like a new beginning, a new reason to fall in love all over again.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day3Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Chocolate Day</div>
+                <div class="photo-day-date">Day 3 - February 9</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 3 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1hv0NRJBXhCvQUC-ZZrQsB3igfRkHdb7l&sz=w1000" alt="Chocolate Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"You're sweeter than the sweetest chocolate in the world."</div>
+                <div class="photo-description">Just like chocolate brightens any day, your smile brightens my entire world.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day4Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Teddy Day</div>
+                <div class="photo-day-date">Day 4 - February 10</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 4 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1fOa2YB_jOA0y-YK_OfspeXJuNMdTH7u2&sz=w1000" alt="Teddy Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"This teddy is soft, but your heart is even softer."</div>
+                <div class="photo-description">A cuddly reminder that I'm always here to hug you, support you, and love you.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day5Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Promise Day</div>
+                <div class="photo-day-date">Day 5 - February 11</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 5 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1lImiecx9sma30ENWC8Pp2Kihfuylr8U2&sz=w1000" alt="Promise Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"I promise to love you more with each passing sunrise."</div>
+                <div class="photo-description">My promises to you are not just for today, but for every tomorrow we'll share together.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day6Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Hug Day</div>
+                <div class="photo-day-date">Day 6 - February 12</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 6 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1Wrdy5ehqOF1AYXNTUZvH91_MTtBGDR-U&sz=w1000" alt="Hug Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"A hug from you is my favorite place in the entire world."</div>
+                <div class="photo-description">No matter the distance, my arms will always be open for you. Sending you the warmest virtual hug today!</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="photo-page" id="day7Page">
+        <div class="photo-container">
+            <div class="photo-header">
+                <div class="photo-day-title">Kiss Day</div>
+                <div class="photo-day-date">Day 7 - February 13</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Day 7 Image -->
+                    <img src="https://drive.google.com/thumbnail?id=1Cb2-DLI3ExQtuzsQx4d4I4j7CtI4wctx&sz=w1000" alt="Kiss Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                <div class="photo-message">"Every kiss from you feels like our first - magical and unforgettable."</div>
+                <div class="photo-description">A kiss is a lovely trick designed by nature to stop speech when words become superfluous.</div>
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Valentine's Day Proposal Page -->
+    <div class="photo-page" id="valentinePage">
+        <div class="proposal-container">
+            <div class="proposal-header">
+                <div class="proposal-title">Happy Valentine's Day!</div>
+                <div class="photo-day-date">February 14 - The Big Day!</div>
+            </div>
+            <div class="photo-content">
+                <div class="photo-placeholder">
+                    <!-- Valentine's Day Image - You can add a special photo here later -->
+                    <img src="https://drive.google.com/thumbnail?id=1Cb2-DLI3ExQtuzsQx4d4I4j7CtI4wctx&sz=w1000" alt="Kiss Day Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                </div>
+                
+                        <p style="font-size: 1.5rem; text-align: center;"
+                    </div>
+                </div>
+                
+                <div class="proposal-question">Will you be my Valentine?</div>
+                
+                <div class="buttons-container" id="buttonsContainer">
+                    <button class="yes-button" id="yesButton">YES! ❤️</button>
+                    <button class="no-button" id="noButton">No 😢</button>
+                </div>
+                
+                <div class="proposal-message" id="proposalMessage">
+                    My love, this entire week has been leading to this moment. Every day I've spent thinking of you, every moment we've shared has only confirmed what I've known all along - you're the one I want to spend every Valentine's Day with, and every other day too.
+                </div>
+                
+                <button class="back-button" onclick="closePhotoPage()">Back to Main Page</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Valentine's Day date (February 14)
+        const valentinesDay = new Date(new Date().getFullYear(), 1, 14); // Month is 0-indexed, so 1 = February
+        
+        // If Valentine's Day has already passed this year, set it for next year
+        if (valentinesDay < new Date()) {
+            valentinesDay.setFullYear(valentinesDay.getFullYear() + 1);
+        }
+        
+        // Calculate the start date (7 days before Valentine's Day)
+        const startDate = new Date(valentinesDay);
+        startDate.setDate(valentinesDay.getDate() - 7);
+        
+        // Day information
+        const daysData = [
+            { 
+                day: 1, 
+                title: "Rose Day", 
+                date: getFormattedDate(addDays(startDate, 0)),
+                message: "Just like every rose has its unique beauty, you have a unique place in my heart that no one else can fill.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 2, 
+                title: "Propose Day", 
+                date: getFormattedDate(addDays(startDate, 1)),
+                message: "If I had to propose to you every single day to remind you how much I love you, I would do it without hesitation.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 3, 
+                title: "Chocolate Day", 
+                date: getFormattedDate(addDays(startDate, 2)),
+                message: "You're the sweetness in my life, just like chocolate, but even better because your love lasts forever.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 4, 
+                title: "Teddy Day", 
+                date: getFormattedDate(addDays(startDate, 3)),
+                message: "This teddy may be soft and cuddly, but it's nothing compared to the warmth I feel when I'm with you.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 5, 
+                title: "Promise Day", 
+                date: getFormattedDate(addDays(startDate, 4)),
+                message: "I promise to love you more with each passing day, to be your shelter in storms, and your partner in laughter.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 6, 
+                title: "Hug Day", 
+                date: getFormattedDate(addDays(startDate, 5)),
+                message: "If I could, I would hug you right now and never let go. Your embrace is my favorite place in the world.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 7, 
+                title: "Kiss Day", 
+                date: getFormattedDate(addDays(startDate, 6)),
+                message: "Every kiss from you feels like the first - magical, tender, and filled with all the love in the world.",
+                description: "Click to see today's special surprise!"
+            },
+            { 
+                day: 8, 
+                title: "Valentine's Day", 
+                date: getFormattedDate(valentinesDay),
+                message: "Happy Valentine's Day, my love! Today and every day, I choose you, I love you, and I'm grateful for you.",
+                description: "Click for the grand surprise!"
+            }
+        ];
+        
+        // Helper functions
+        function addDays(date, days) {
+            const result = new Date(date);
+            result.setDate(result.getDate() + days);
+            return result;
+        }
+        
+        function getFormattedDate(date) {
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+        
+        // Countdown function
+        function updateCountdown() {
+            const now = new Date();
+            const timeDifference = valentinesDay - now;
+            
+            if (timeDifference > 0) {
+                const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            } else {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+            }
+        }
+        
+        // Check if a day should be unlocked
+        function isDayUnlocked(dayIndex) {
+            
+            
+            const now = new Date();
+            const dayDate = addDays(startDate, dayIndex - 1);
+            
+            // Unlock if the current date is on or after the day's date
+            return now >= dayDate;
+        }
+        
+        // Create day cards
+        function createDayCards() {
+            const daysContainer = document.getElementById('daysContainer');
+            daysContainer.innerHTML = '';
+            
+            daysData.forEach(dayData => {
+                const isUnlocked = isDayUnlocked(dayData.day);
+                const isToday = dayData.day === getCurrentDayIndex();
+                
+                const dayCard = document.createElement('div');
+                dayCard.className = `day-card ${isUnlocked ? '' : 'locked'}`;
+                
+                // Special styling for today's card
+                if (isToday && isUnlocked) {
+                    dayCard.style.boxShadow = '0 15px 35px rgba(232, 67, 147, 0.5)';
+                    dayCard.style.border = '3px solid #e84393';
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-number">Day ${dayData.day}</div>
+                        <div class="day-title">${dayData.title}</div>
+                        <div class="day-date">${dayData.date}</div>
+                    </div>
+                    <div class="day-content">
+                        ${isUnlocked ? `
+                            <div class="unlocked-content">
+                                <div class="love-message">"${dayData.message}"</div>
+                                <div class="day-description">${dayData.description}</div>
+                                ${isToday ? '<div class="unlock-time">✨ Today\'s Special Surprise! ✨</div>' : ''}
+                            </div>
+                        ` : `
+                            <div class="locked-content">
+                                <div class="locked-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="locked-message">
+                                    This surprise will unlock on ${dayData.date}
+                                </div>
+                                <div class="unlock-time">
+                                    ${getTimeUntilUnlock(addDays(startDate, dayData.day - 1))}
+                                </div>
+                            </div>
+                        `}
+                    </div>
+                `;
+                
+                // Add click event for unlocked cards
+                if (isUnlocked) {
+                    dayCard.addEventListener('click', () => {
+                        openPhotoPage(dayData.day);
+                    });
+                }
+                
+                daysContainer.appendChild(dayCard);
+            });
+        }
+        
+        // Get current day index (1-8)
+        function getCurrentDayIndex() {
+            const now = new Date();
+            
+            // Check if we're in the Valentine's week
+            if (now >= startDate && now <= valentinesDay) {
+                // Calculate which day of the week we're on (1-8)
+                const dayDifference = Math.floor((now - startDate) / (1000 * 60 * 60 * 24)) + 1;
+                return Math.min(dayDifference, 8); // Cap at 8 (Valentine's Day)
+            }
+            
+            // If before the week starts, return 0
+            if (now < startDate) return 0;
+            
+            // If after Valentine's Day, return 8
+            return 8;
+        }
+        
+        // Get time until unlock
+        function getTimeUntilUnlock(unlockDate) {
+            const now = new Date();
+            const timeDifference = unlockDate - now;
+            
+            if (timeDifference <= 0) return "Unlocking now...";
+            
+            const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            if (days > 0) {
+                return `Unlocks in ${days} day${days !== 1 ? 's' : ''} and ${hours} hour${hours !== 1 ? 's' : ''}`;
+            } else if (hours > 0) {
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                return `Unlocks in ${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+            } else {
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+                return `Unlocks in ${minutes} minute${minutes !== 1 ? 's' : ''} and ${seconds} second${seconds !== 1 ? 's' : ''}`;
+            }
+        }
+        
+        // Open photo page
+        function openPhotoPage(dayNumber) {
+            // Hide main page
+            document.querySelector('.main-page').style.display = 'none';
+            
+            // Show appropriate photo page
+            if (dayNumber === 8) {
+                document.getElementById('valentinePage').classList.add('active');
+                // Initialize the proposal page game
+                initProposalGame();
+            } else {
+                document.getElementById(`day${dayNumber}Page`).classList.add('active');
+            }
+        }
+        
+        // Close photo page
+        function closePhotoPage() {
+            // Hide all photo pages
+            document.querySelectorAll('.photo-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show main page
+            document.querySelector('.main-page').style.display = 'block';
+        }
+        
+        // Proposal page game
+        function initProposalGame() {
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const proposalMessage = document.getElementById('proposalMessage');
+            
+            // Make No button escape when hovered
+            noButton.addEventListener('mouseover', () => {
+                moveNoButton();
+            });
+            
+            noButton.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveNoButton();
+            });
+            
+            // Yes button click - Party time!
+            yesButton.addEventListener('click', () => {
+                // Create celebration
+                createHeartExplosion();
+                
+                // Change message
+                proposalMessage.innerHTML = `
+                    <div style="font-size: 2rem; color: #e84393; margin-bottom: 20px; font-family: 'Dancing Script', cursive;">
+                        YAY! You made me the happiest person in the world! 🎉❤️
+                    </div>
+                    <div style="font-size: 1.3rem;">
+                        This is the best Valentine's Day ever! I can't wait to celebrate with you, my love. 
+                        Every moment with you is special, but today is extra magical because you said YES!
+                    </div>
+                `;
+                
+                // Hide No button
+                noButton.style.display = 'none';
+                
+                // Make Yes button bigger
+                yesButton.style.fontSize = '2.5rem';
+                yesButton.style.padding = '25px 70px';
+                yesButton.textContent = 'YES! I LOVE YOU! ❤️🎉';
+                
+                // Play celebration for 10 seconds
+                setTimeout(() => {
+                    createConfetti();
+                }, 1000);
+                
+                setTimeout(() => {
+                    createHeartExplosion();
+                }, 2000);
+            });
+            
+            // Function to move No button randomly
+            function moveNoButton() {
+                const containerRect = buttonsContainer.getBoundingClientRect();
+                const buttonRect = noButton.getBoundingClientRect();
+                
+                // Calculate new random position within container
+                const maxX = containerRect.width - buttonRect.width - 20;
+                const maxY = containerRect.height - buttonRect.height - 20;
+                
+                const newX = Math.random() * maxX;
+                const newY = Math.random() * maxY;
+                
+                // Apply new position
+                noButton.style.left = `${newX}px`;
+                noButton.style.top = `${newY}px`;
+                
+                // Also change text sometimes
+                const texts = ["No 😢", "Are you sure?", "Maybe later?", "Try again!", "Not today!", "Click Yes instead!"];
+                noButton.textContent = texts[Math.floor(Math.random() * texts.length)];
+            }
+            
+            // Initialize No button position
+            moveNoButton();
+        }
+        
+        // Create heart explosion
+        function createHeartExplosion() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-particle');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${Math.random() * 100}vh`;
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.opacity = Math.random() * 0.5 + 0.5;
+                    
+                    // Random animation
+                    const duration = Math.random() * 3 + 2;
+                    heart.style.animation = `floatUp ${duration}s forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, duration * 1000);
+                }, i * 50);
+            }
+        }
+        
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#e84393', '#fd79a8', '#00b894', '#0984e3', '#fdcb6e'];
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    
+                    // Random size
+                    const size = Math.random() * 20 + 5;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animation
+                    const duration = Math.random() * 3 + 2;
+                    const animation = confetti.animate([
+                        { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Remove after animation
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }, i * 20);
+            }
+        }
+        
+        // Initialize the page
+        function init() {
+            updateCountdown();
+            createDayCards();
+            
+            // Update countdown every second
+            setInterval(updateCountdown, 1000);
+            
+            // Update day cards every minute (in case a new day unlocks)
+            setInterval(createDayCards, 60000);
+        }
+        
+        // Start everything when the page loads
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // Heart click animation
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('heart') || event.target.closest('.heart')) {
+                const hearts = document.createElement('div');
+                hearts.innerHTML = '❤️';
+                hearts.style.position = 'fixed';
+                hearts.style.left = `${event.clientX}px`;
+                hearts.style.top = `${event.clientY}px`;
+                hearts.style.fontSize = '25px';
+                hearts.style.pointerEvents = 'none';
+                hearts.style.zIndex = '1000';
+                hearts.style.animation = 'floatUp 2s forwards';
+                
+                if (!document.querySelector('#heartAnimationStyle')) {
+                    const style = document.createElement('style');
+                    style.id = 'heartAnimationStyle';
+                    style.textContent = `
+                        @keyframes floatUp {
+                            0% { opacity: 1; transform: translateY(0) scale(1); }
+                            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                document.body.appendChild(hearts);
+                
+                setTimeout(() => {
+                    hearts.remove();
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
